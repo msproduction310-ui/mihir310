@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MS Production | Social media content studio</title>
+  <meta name="description" content="MS Production plans, shoots and edits social media content for brands: reels, brand films, photography and campaigns, delivered ready to post.">
+  <meta name="theme-color" content="#1a1a19">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="assets/js/supabase-config.js?v=5"></script>
+  <script>(function (c) { if (c && c.url && (c.publishableKey || c.anonKey)) document.documentElement.classList.add("ms-live"); })(window.SUPABASE_CONFIG);</script>
+
+  <!-- Social sharing. Once the site has a domain, change og:image to the full URL, e.g. https://yourdomain/assets/img/og-image.jpg -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MS Production | Social media content studio">
+  <meta property="og:description" content="Reels, brand films, photography and campaigns made for the feed.">
+  <meta property="og:image" content="assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
+</head>
+<body data-home>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="#top" aria-label="MS Production, back to top">
+        <img src="assets/img/logo-white.webp" alt="MS Production" width="818" height="900">
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+        <span class="nav-toggle__label">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a class="btn btn--solid btn--sm" href="#contact">Start a project</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="ht ht--hero" aria-hidden="true"></div>
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <h1 id="hero-title" class="display" data-bind="hero.headline">Content that stops the scroll.</h1>
+          <p class="lede" data-bind="hero.lede">MS Production plans, shoots and edits social media content for brands. Reels, brand films and photography, made for the feed and delivered ready to post.</p>
+          <div class="hero__actions">
+            <a class="btn btn--solid" href="#work">See the work</a>
+            <a class="btn btn--line" href="#contact">Start a project</a>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <svg class="frame" viewBox="0 0 600 720" aria-hidden="true" focusable="false">
+            <rect class="frame__rect" x="135" y="115" width="330" height="490" transform="rotate(30 300 360)" pathLength="100" />
+          </svg>
+
+          <figure class="reel" aria-label="Sample reels from our work">
+            <div class="reel__bars" aria-hidden="true">
+              <span><i></i></span><span><i></i></span><span><i></i></span>
+            </div>
+            <!-- Hero reel: swap src, alt and data-title (the caption) for three of your own 9:16 stills -->
+            <div class="reel__slides">
+              <img class="is-active" src="assets/img/work/cafe-reel.webp" alt="Halftone still from a café opening reel: a steaming cup on a saucer" width="540" height="960" fetchpriority="high" data-title="Café opening, part 2">
+              <img src="assets/img/work/event-recap.webp" alt="Halftone still from a live event recap: a performer under a spotlight" width="540" height="960" data-title="Live event recap">
+              <img src="assets/img/work/gear-shorts.webp" alt="Halftone still from a camera gear short: a close-up of a lens" width="540" height="960" data-title="Lens close-ups, ep. 4">
+            </div>
+            <figcaption class="reel__caption">
+              <img src="assets/img/favicon-32.png" alt="" width="32" height="32">
+              <span><strong>MS Production</strong><span class="reel__title">Café opening, part 2</span></span>
+            </figcaption>
+            <button class="reel__pause" type="button" aria-pressed="false" aria-label="Pause slideshow">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M4 2.5v11l9-5.5z"/></svg>
+            </button>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="section work" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="work-title" class="display">Selected work</h2>
+          <p>Every piece is shown in the format it was made for: 9:16 for reels and stories, 1:1 for the grid, 16:9 for films. Open any project to see what we delivered.</p>
+        </div>
+
+        <div class="filters" id="work-filters" role="group" aria-label="Filter projects"></div>
+        <p class="sr-only" id="work-count" aria-live="polite"></p>
+
+        <ul class="work-grid" id="work-grid">
+          <!-- Filled from assets/js/projects.js -->
+        </ul>
+        <p class="work-empty" id="work-empty" hidden></p>
+        <noscript><p class="note">Turn on JavaScript to browse the portfolio.</p></noscript>
+        <p class="work-more" id="work-more"><a class="btn btn--line" href="portfolio.html">See the full portfolio</a></p>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section services" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="services-title" class="display">What we make</h2>
+          <p>Take one service or hand us the whole channel. Everything is shot and edited in-house, so the look stays consistent from the first post to the hundredth.</p>
+        </div>
+
+        <ul class="service-list">
+          <li class="service">
+            <h3>Reels and short-form video</h3>
+            <p>Hooks in the first second, captions that read without sound, cut to the length each platform rewards.</p>
+            <p class="service__for">Instagram Reels, YouTube Shorts, TikTok</p>
+          </li>
+          <li class="service">
+            <h3>Brand films</h3>
+            <p>Longer stories about who you are and what you make, for your website, launches and paid campaigns.</p>
+            <p class="service__for">Launch films, founder stories, product films</p>
+          </li>
+          <li class="service">
+            <h3>Photography</h3>
+            <p>Product, people and spaces, lit and styled to sit together on your grid and across your site.</p>
+            <p class="service__for">Product stills, portraits, interiors, events</p>
+          </li>
+          <li class="service">
+            <h3>Content strategy</h3>
+            <p>Content pillars, a monthly calendar and shot lists, so every shoot day produces weeks of posts.</p>
+            <p class="service__for">Audits, calendars, creative direction</p>
+          </li>
+          <li class="service">
+            <h3>Social media management</h3>
+            <p>We post, caption and keep the channel moving, then report what worked each month.</p>
+            <p class="service__for">Posting, captions, monthly reports</p>
+          </li>
+          <li class="service">
+            <h3>Campaigns and ad creative</h3>
+            <p>Seasonal pushes and paid ads built as a set: one idea, cut into every size you need.</p>
+            <p class="service__for">Festive campaigns, launches, paid social</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section process" id="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="process-title" class="display">How a project runs</h2>
+          <p>Five steps from first call to published post. You approve the plan before we shoot and the edit before anything goes live.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step__num" aria-hidden="true">1</span>
+            <h3>Brief</h3>
+            <p>A short call about your brand, audience and goals. We leave with a clear idea of what success looks like.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">2</span>
+            <h3>Plan</h3>
+            <p>Concepts, scripts, shot lists and a posting calendar, shared for your approval.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">3</span>
+            <h3>Shoot</h3>
+            <p>One focused production day, planned to capture as much usable content as possible.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">4</span>
+            <h3>Edit</h3>
+            <p>Cut, graded, captioned and sized for each platform. Two rounds of changes are included.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">5</span>
+            <h3>Publish</h3>
+            <p>Delivered ready to post, or posted by us on schedule, with a look back at what performed.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ABOUT (inverted) -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="ht ht--ink" aria-hidden="true"></div>
+      <div class="wrap about__grid">
+        <div class="about__mark">
+          <img src="assets/img/logo-black.webp" alt="MS Production logo" width="818" height="900" loading="lazy">
+        </div>
+        <div class="about__copy">
+          <h2 id="about-title" class="display" data-bind="about.heading">A production studio built for the feed.</h2>
+          <p data-bind="about.p1">MS Production started with a simple idea: social content deserves the same care as a film set. Light it properly, plan every shot, and edit with the platform in mind.</p>
+          <p data-bind="about.p2">We work with brands, founders and local businesses who want a channel that looks considered, not rushed. One team handles the idea, the camera and the edit, so nothing gets lost between them.</p>
+          <ul class="about__facts">
+            <li><strong>In-house</strong> planning, filming, editing and posting</li>
+            <li><strong>Platform-first</strong> formats for Instagram, YouTube, LinkedIn and TikTok</li>
+            <li><strong>Consistent</strong> look across every post, film and still</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="ht ht--contact" aria-hidden="true"></div>
+      <div class="wrap contact__grid">
+        <div class="contact__intro">
+          <h2 id="contact-title" class="display">Tell us about your brand.</h2>
+          <p>Share a few details and we'll come back with ideas, a rough plan and a quote.</p>
+
+          <dl class="contact__direct">
+            <div data-site-wrap="email">
+              <dt>Email</dt>
+              <dd><a data-site="email" href="mailto:hello@example.com">hello@example.com</a></dd>
+            </div>
+            <div data-site-wrap="whatsapp">
+              <dt>WhatsApp</dt>
+              <dd><a data-site="whatsapp" href="#" target="_blank" rel="noopener">Message us</a></dd>
+            </div>
+          </dl>
+
+          <ul class="socials" aria-label="MS Production on social media">
+            <li data-site-wrap="instagram"><a data-site="instagram" href="#" target="_blank" rel="noopener">Instagram</a></li>
+            <li data-site-wrap="youtube"><a data-site="youtube" href="#" target="_blank" rel="noopener">YouTube</a></li>
+            <li data-site-wrap="linkedin"><a data-site="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a></li>
+          </ul>
+        </div>
+
+        <form class="form" id="contact-form" novalidate>
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+            <p class="field__error" id="f-name-err"></p>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-err">
+            <p class="field__error" id="f-email-err"></p>
+          </div>
+          <div class="field">
+            <label for="f-brand">Brand or company <span class="optional">(optional)</span></label>
+            <input id="f-brand" name="brand" type="text" autocomplete="organization">
+          </div>
+          <div class="field field--half">
+            <label for="f-service">What do you need?</label>
+            <select id="f-service" name="service">
+              <option>Not sure yet</option>
+              <option>Reels and short-form video</option>
+              <option>Brand film</option>
+              <option>Photography</option>
+              <option>Content strategy</option>
+              <option>Social media management</option>
+              <option>Campaign or ad creative</option>
+            </select>
+          </div>
+          <div class="field field--half">
+            <label for="f-timeline">When do you want to start?</label>
+            <select id="f-timeline" name="timeline">
+              <option>As soon as possible</option>
+              <option>Within a month</option>
+              <option>In 1 to 3 months</option>
+              <option>Just exploring</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-message">About the project</label>
+            <textarea id="f-message" name="message" rows="5" required aria-describedby="f-message-hint f-message-err"></textarea>
+            <p class="field__hint" id="f-message-hint">What you sell, who it's for, and any links to your current channels.</p>
+            <p class="field__error" id="f-message-err"></p>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="f-website">Leave this empty</label>
+            <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="form__foot">
+            <button class="btn btn--solid" type="submit">Send enquiry</button>
+            <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <a class="brand brand--footer" href="#top" aria-label="MS Production, back to top">
+        <img src="assets/img/logo-white.webp" alt="MS Production" width="818" height="900" loading="lazy">
+      </a>
+      <nav aria-label="Footer">
+        <ul class="footer-nav">
+          <li><a href="#work">Work</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <ul class="socials socials--footer" aria-label="MS Production on social media">
+        <li data-site-wrap="instagram"><a data-site="instagram" href="#" target="_blank" rel="noopener">Instagram</a></li>
+        <li data-site-wrap="youtube"><a data-site="youtube" href="#" target="_blank" rel="noopener">YouTube</a></li>
+        <li data-site-wrap="linkedin"><a data-site="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+      <p class="site-footer__legal">&copy; <span id="year">2026</span> MS Production. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Project player -->
+  <dialog class="case" id="case" aria-labelledby="case-title">
+    <div class="case__inner">
+      <div class="case__bar">
+        <button class="case__nav case__nav--prev" type="button" aria-label="Previous project">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <span class="case__pos" id="case-pos"></span>
+        <button class="case__nav case__nav--next" type="button" aria-label="Next project">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <button class="case__close" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+      </div>
+      <div class="case__media" id="case-media"></div>
+      <div class="case__body">
+        <p class="case__meta" id="case-meta"></p>
+        <h2 class="case__title display" id="case-title"></h2>
+        <p class="case__summary" id="case-summary"></p>
+        <div id="case-deliverables-wrap">
+          <h3>Delivered</h3>
+          <ul class="case__list" id="case-deliverables"></ul>
+        </div>
+        <div id="case-role-wrap">
+          <h3>Our role</h3>
+          <p id="case-role"></p>
+        </div>
+        <p class="case__link-wrap"><a class="btn btn--line" id="case-link" href="#" target="_blank" rel="noopener"></a></p>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="assets/js/site-config.js?v=4"></script>
+  <script src="assets/js/projects.js?v=4"></script>
+  <script src="assets/js/data.js?v=8"></script>
+  <script src="assets/js/common.js?v=9"></script>
+  <script src="assets/js/main.js?v=4"></script>
+</body>
+</html>

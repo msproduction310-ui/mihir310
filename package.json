@@ -1,0 +1,31 @@
+{
+  "name": "ms-production-website",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MS Production website built with React, TypeScript, TSX, and Node.js",
+  "scripts": {
+    "dev": "concurrently -k -n API,VITE \"node server.js\" \"vite --host 0.0.0.0\"",
+    "build": "tsc -b && vite build",
+    "start": "node server.js",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1189.0",
+    "dotenv": "^18.0.10",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

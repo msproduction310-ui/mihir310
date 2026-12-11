@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio | MS Production</title>
+  <meta name="description" content="Reels, brand films, photography and campaigns made by MS Production for brands on Instagram, YouTube, LinkedIn and TikTok.">
+  <meta name="theme-color" content="#1a1a19">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="assets/js/supabase-config.js?v=5"></script>
+  <script>(function (c) { if (c && c.url && (c.publishableKey || c.anonKey)) document.documentElement.classList.add("ms-live"); })(window.SUPABASE_CONFIG);</script>
+
+  <!-- Social sharing. Once the site has a domain, change og:image to the full URL, e.g. https://yourdomain/assets/img/og-image.jpg -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Portfolio | MS Production">
+  <meta property="og:description" content="Reels, brand films, photography and campaigns made for the feed.">
+  <meta property="og:image" content="assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html" aria-label="MS Production home">
+        <img src="assets/img/logo-white.webp" alt="MS Production" width="818" height="900">
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+        <span class="nav-toggle__label">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html#work">Work</a></li>
+          <li><a href="portfolio.html" aria-current="page">Portfolio</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a class="btn btn--solid btn--sm" href="index.html#contact">Start a project</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="ht ht--hero" aria-hidden="true"></div>
+      <div class="wrap">
+        <h1 id="page-title" class="display">Portfolio</h1>
+        <p>Reels, films and stills we've made for brands. Tap any piece to watch it.</p>
+      </div>
+    </section>
+
+    <section class="portfolio" aria-label="All work">
+      <div class="wrap">
+        <div class="portfolio-bar">
+          <div class="filters" id="pf-filters" role="group" aria-label="Filter videos"></div>
+          <p class="portfolio-bar__count" id="pf-count" aria-live="polite"></p>
+        </div>
+        <ul class="video-grid" id="pf-grid"></ul>
+        <p class="work-empty" id="pf-empty" hidden></p>
+        <noscript><p class="note">Turn on JavaScript to browse the portfolio.</p></noscript>
+        <div class="load-more"><button class="btn btn--line" id="pf-more" type="button" hidden>Show more</button></div>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="ht ht--contact" aria-hidden="true"></div>
+      <div class="wrap">
+        <h2 id="cta-title" class="display">Want work like this for your brand?</h2>
+        <a class="btn btn--solid" href="index.html#contact">Start a project</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <a class="brand brand--footer" href="index.html" aria-label="MS Production home">
+        <img src="assets/img/logo-white.webp" alt="MS Production" width="818" height="900" loading="lazy">
+      </a>
+      <nav aria-label="Footer">
+        <ul class="footer-nav">
+          <li><a href="index.html#work">Work</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#process">Process</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <ul class="socials socials--footer" aria-label="MS Production on social media">
+        <li data-site-wrap="instagram"><a data-site="instagram" href="#" target="_blank" rel="noopener">Instagram</a></li>
+        <li data-site-wrap="youtube"><a data-site="youtube" href="#" target="_blank" rel="noopener">YouTube</a></li>
+        <li data-site-wrap="linkedin"><a data-site="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+      <p class="site-footer__legal">&copy; <span id="year">2026</span> MS Production. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Project player -->
+  <dialog class="case" id="case" aria-labelledby="case-title">
+    <div class="case__inner">
+      <div class="case__bar">
+        <button class="case__nav case__nav--prev" type="button" aria-label="Previous project">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <span class="case__pos" id="case-pos"></span>
+        <button class="case__nav case__nav--next" type="button" aria-label="Next project">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <button class="case__close" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+      </div>
+      <div class="case__media" id="case-media"></div>
+      <div class="case__body">
+        <p class="case__meta" id="case-meta"></p>
+        <h2 class="case__title display" id="case-title"></h2>
+        <p class="case__summary" id="case-summary"></p>
+        <div id="case-deliverables-wrap">
+          <h3>Delivered</h3>
+          <ul class="case__list" id="case-deliverables"></ul>
+        </div>
+        <div id="case-role-wrap">
+          <h3>Our role</h3>
+          <p id="case-role"></p>
+        </div>
+        <p class="case__link-wrap"><a class="btn btn--line" id="case-link" href="#" target="_blank" rel="noopener"></a></p>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="assets/js/site-config.js?v=4"></script>
+  <script src="assets/js/projects.js?v=4"></script>
+  <script src="assets/js/data.js?v=8"></script>
+  <script src="assets/js/common.js?v=9"></script>
+  <script src="assets/js/portfolio.js?v=4"></script>
+</body>
+</html>

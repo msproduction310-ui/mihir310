@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin | MS Production</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1a1a19">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=2">
+  <link rel="stylesheet" href="admin.css?v=3">
+</head>
+<body class="admin">
+
+  <!-- Loading -->
+  <div class="a-boot" id="boot"><img src="../assets/img/logo-white.webp" alt="" width="818" height="900"><p>Loading admin…</p></div>
+
+  <!-- Sign in -->
+  <main class="a-gate" id="login" hidden>
+    <form class="a-gate__card" id="login-form" novalidate>
+      <img src="../assets/img/logo-white.webp" alt="MS Production" width="818" height="900">
+      <h1 class="display">Sign in to manage your website</h1>
+      <div class="field">
+        <label for="l-email">Email</label>
+        <input id="l-email" name="email" type="email" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="l-pass">Password</label>
+        <input id="l-pass" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <p class="a-error" id="login-error" role="alert"></p>
+      <button class="btn btn--solid" type="submit">Sign in</button>
+    </form>
+  </main>
+
+  <!-- Signed in, not an admin -->
+  <main class="a-gate" id="denied" hidden>
+    <div class="a-gate__card">
+      <img src="../assets/img/logo-white.webp" alt="MS Production" width="818" height="900">
+      <h1 class="display">This account can't edit the site</h1>
+      <p>You're signed in as <strong id="denied-email"></strong>, but this account isn't on the admin list. Add it by following "Make yourself the admin" in the README, then sign in again.</p>
+      <button class="btn btn--line" type="button" id="denied-signout">Sign out</button>
+    </div>
+  </main>
+
+  <!-- Not configured correctly -->
+  <main class="a-gate" id="broken" hidden>
+    <div class="a-gate__card">
+      <img src="../assets/img/logo-white.webp" alt="MS Production" width="818" height="900">
+      <h1 class="display">Can't reach the database</h1>
+      <p id="broken-msg">Check the URL and key in assets/js/supabase-config.js, and that your Supabase project isn't paused.</p>
+      <button class="btn btn--line" type="button" onclick="location.reload()">Try again</button>
+    </div>
+  </main>
+
+  <!-- App -->
+  <div class="a-app" id="app" hidden>
+    <p class="a-demo" id="demo-banner" hidden><strong>Demo mode:</strong> nothing you do here is saved. Connect Supabase to go live (README, "Connect Supabase").</p>
+
+    <header class="a-top">
+      <img class="a-top__logo" src="../assets/img/logo-white.webp" alt="MS Production" width="818" height="900">
+      <span class="a-top__title">Website admin</span>
+      <span class="a-top__spacer"></span>
+      <a class="a-top__link" href="../index.html" target="_blank" rel="noopener">View website</a>
+      <span class="a-top__user" id="user-email"></span>
+      <button class="btn btn--line btn--sm" type="button" id="signout">Sign out</button>
+    </header>
+
+    <div class="a-shell">
+      <nav class="a-nav" aria-label="Admin sections">
+        <button type="button" class="a-nav__btn" data-panel="videos" aria-current="page">Videos <span class="a-count" id="count-videos"></span></button>
+        <button type="button" class="a-nav__btn" data-panel="services">Services</button>
+        <button type="button" class="a-nav__btn" data-panel="content">Site content</button>
+        <button type="button" class="a-nav__btn" data-panel="enquiries">Enquiries <span class="a-badge" id="count-unread" hidden></span></button>
+      </nav>
+
+      <main class="a-main" id="main">
+
+        <!-- VIDEOS -->
+        <section class="a-panel" id="panel-videos" aria-labelledby="h-videos">
+          <div class="a-panel__head">
+            <h1 id="h-videos" class="display">Videos</h1>
+            <p>Everything here appears on the Portfolio page. Videos marked "Home" also appear in Selected work on the home page.</p>
+          </div>
+
+          <div class="a-upload">
+            <label class="a-drop" id="dropzone" for="file-input">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 31V9M15 18l9-9 9 9M8 30v9h32v-9"/></svg>
+              <span class="a-drop__title">Drag videos here, or <u>choose files</u></span>
+              <span class="a-drop__hint">MP4, MOV or WebM, up to 50 MB each. The thumbnail and format (9:16, 1:1, 16:9) are made for you.</span>
+              <input type="file" id="file-input" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.m4v,.webm" multiple class="sr-only">
+            </label>
+
+            <form class="a-link" id="link-form" novalidate>
+              <label for="link-url">Or add a link to a video that's already online</label>
+              <div class="a-link__row">
+                <input id="link-url" name="url" type="url" inputmode="url" placeholder="https://www.instagram.com/reel/… or YouTube / Vimeo link" aria-describedby="link-error">
+                <button class="btn btn--line" type="submit">Add link</button>
+              </div>
+              <p class="a-error" id="link-error"></p>
+            </form>
+          </div>
+
+          <ul class="a-queue" id="queue" aria-label="Uploads"></ul>
+
+          <div class="a-libhead">
+            <h2>Library</h2>
+            <p class="a-muted" id="lib-hint">Drag cards to change the order on the website, or use the arrow buttons.</p>
+          </div>
+          <ul class="a-lib" id="library"></ul>
+          <p class="a-empty" id="lib-empty" hidden>No videos yet. Drop your first one above.</p>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="a-panel" id="panel-services" aria-labelledby="h-services" hidden>
+          <div class="a-panel__head">
+            <h1 id="h-services" class="display">Services</h1>
+            <p>The "What we make" section of the home page, in this order.</p>
+          </div>
+          <ol class="a-services" id="services-list"></ol>
+          <div class="a-actions">
+            <button class="btn btn--line" type="button" id="service-add">Add a service</button>
+            <button class="btn btn--solid" type="button" id="services-save">Save services</button>
+            <span class="a-status" id="services-status" role="status"></span>
+          </div>
+        </section>
+
+        <!-- SITE CONTENT -->
+        <section class="a-panel" id="panel-content" aria-labelledby="h-content" hidden>
+          <div class="a-panel__head">
+            <h1 id="h-content" class="display">Site content</h1>
+            <p>Text and contact details shown across the website.</p>
+          </div>
+          <form class="a-form" id="content-form" novalidate>
+            <fieldset>
+              <legend>Home page headline</legend>
+              <div class="field"><label for="c-hero-headline">Headline</label><input id="c-hero-headline" data-key="hero.headline" maxlength="80"></div>
+              <div class="field"><label for="c-hero-lede">Introduction</label><textarea id="c-hero-lede" data-key="hero.lede" rows="3" maxlength="320"></textarea></div>
+            </fieldset>
+            <fieldset>
+              <legend>About section</legend>
+              <div class="field"><label for="c-about-heading">Heading</label><input id="c-about-heading" data-key="about.heading" maxlength="90"></div>
+              <div class="field"><label for="c-about-p1">First paragraph</label><textarea id="c-about-p1" data-key="about.p1" rows="4" maxlength="600"></textarea></div>
+              <div class="field"><label for="c-about-p2">Second paragraph</label><textarea id="c-about-p2" data-key="about.p2" rows="4" maxlength="600"></textarea></div>
+            </fieldset>
+            <fieldset>
+              <legend>Contact details</legend>
+              <p class="a-muted">Leave a field empty to hide it on the website.</p>
+              <div class="a-grid2">
+                <div class="field"><label for="c-email">Email for enquiries</label><input id="c-email" data-key="contact.email" type="email" autocomplete="off"></div>
+                <div class="field"><label for="c-whatsapp">WhatsApp number <span class="optional">(with country code)</span></label><input id="c-whatsapp" data-key="contact.whatsapp" inputmode="tel" placeholder="e.g. 919876543210"></div>
+                <div class="field"><label for="c-instagram">Instagram profile link</label><input id="c-instagram" data-key="contact.instagram" type="url" placeholder="https://www.instagram.com/…"></div>
+                <div class="field"><label for="c-youtube">YouTube channel link</label><input id="c-youtube" data-key="contact.youtube" type="url" placeholder="https://www.youtube.com/@…"></div>
+                <div class="field"><label for="c-linkedin">LinkedIn page link</label><input id="c-linkedin" data-key="contact.linkedin" type="url" placeholder="https://www.linkedin.com/company/…"></div>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Portfolio categories</legend>
+              <div class="field">
+                <label for="c-categories">One per line, in the order the filter buttons should appear</label>
+                <textarea id="c-categories" rows="5"></textarea>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Search engines</legend>
+              <div class="field"><label for="c-seo-title">Page title</label><input id="c-seo-title" data-key="seo.title" maxlength="70"></div>
+              <div class="field"><label for="c-seo-desc">Description</label><textarea id="c-seo-desc" data-key="seo.description" rows="3" maxlength="170"></textarea></div>
+            </fieldset>
+            <div class="a-actions">
+              <button class="btn btn--solid" type="submit">Save site content</button>
+              <span class="a-status" id="content-status" role="status"></span>
+            </div>
+          </form>
+        </section>
+
+        <!-- ENQUIRIES -->
+        <section class="a-panel" id="panel-enquiries" aria-labelledby="h-enquiries" hidden>
+          <div class="a-panel__head">
+            <h1 id="h-enquiries" class="display">Enquiries</h1>
+            <p>Messages sent through the contact form, newest first.</p>
+          </div>
+          <ul class="a-inbox" id="inbox"></ul>
+          <p class="a-empty" id="inbox-empty" hidden>No enquiries yet. They'll appear here when someone uses the contact form.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Video editor -->
+  <dialog class="a-editor" id="editor" aria-labelledby="ed-title">
+    <form id="editor-form" method="dialog" novalidate>
+      <div class="a-editor__head">
+        <h2 id="ed-title" class="display">Edit video</h2>
+        <button class="case__close" type="button" id="ed-close" aria-label="Close without saving">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+      </div>
+      <div class="a-editor__body">
+        <div class="a-editor__media">
+          <div class="a-thumb" id="ed-thumb"></div>
+          <video id="ed-video" controls preload="metadata" playsinline crossorigin="anonymous" hidden></video>
+          <div class="a-editor__thumbtools">
+            <button class="btn btn--line btn--sm" type="button" id="ed-frame" hidden>Use this frame as thumbnail</button>
+            <label class="btn btn--line btn--sm" for="ed-image">Upload a thumbnail image</label>
+            <input type="file" id="ed-image" accept="image/*" class="sr-only">
+          </div>
+          <p class="a-muted a-small" id="ed-source"></p>
+          <p class="a-status" id="ed-thumb-status" role="status"></p>
+        </div>
+        <div class="a-editor__fields">
+          <div class="field"><label for="ed-name">Title</label><input id="ed-name" required maxlength="120"></div>
+          <div class="a-grid2">
+            <div class="field"><label for="ed-category">Category</label><select id="ed-category"></select></div>
+            <div class="field"><label for="ed-format">Format</label>
+              <select id="ed-format"><option value="reel">Reel (9:16)</option><option value="post">Post (1:1)</option><option value="film">Film (16:9)</option></select>
+            </div>
+          </div>
+          <div class="field" id="ed-url-field"><label for="ed-url">Video link</label><input id="ed-url" type="url"></div>
+          <div class="field"><label for="ed-summary">Description <span class="optional">(optional)</span></label><textarea id="ed-summary" rows="3" maxlength="600"></textarea></div>
+          <div class="field"><label for="ed-deliverables">What you delivered <span class="optional">(one per line, optional)</span></label><textarea id="ed-deliverables" rows="3"></textarea></div>
+          <div class="field"><label for="ed-role">Your role <span class="optional">(optional)</span></label><input id="ed-role" maxlength="200"></div>
+          <label class="a-check"><input type="checkbox" id="ed-published"> <span>Show on the website</span></label>
+          <label class="a-check"><input type="checkbox" id="ed-featured"> <span>Also show on the home page</span></label>
+          <p class="a-error" id="ed-error" role="alert"></p>
+        </div>
+      </div>
+      <div class="a-editor__foot">
+        <button class="btn btn--line a-danger" type="button" id="ed-delete">Delete video</button>
+        <span class="a-top__spacer"></span>
+        <button class="btn btn--line" type="button" id="ed-cancel">Cancel</button>
+        <button class="btn btn--solid" type="submit" id="ed-save">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="a-toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../assets/js/supabase-config.js?v=4"></script>
+  <script src="../assets/js/projects.js?v=4"></script>
+  <script src="../assets/js/data.js?v=4"></script>
+  <script src="admin-api.js?v=4"></script>
+  <script src="admin.js?v=7"></script>
+</body>
+</html>
